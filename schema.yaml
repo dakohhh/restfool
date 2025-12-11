@@ -22,7 +22,7 @@ records:
 
       - name:
           type: str
-          optional: false
+          optional: true
 
       - description:
           type: str
@@ -38,6 +38,21 @@ records:
       - created_at:
           type: datetime
           default: now
+
+  order:
+    attributes:
+      - id:
+          type: str
+
+      - status:
+          type: UserType
+          value: [CREATED, PROCESSING, DELIVERED]
+          optional: true
+
+
+enums:
+  UserType:
+    values: [ADMIN, USER, GUEST, MODERATOR]
 
         
 

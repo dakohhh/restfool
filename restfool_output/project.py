@@ -7,7 +7,7 @@ class Project(BaseModel):
 
     id: str = Field()
 
-    name: str = Field()
+    name: Optional[str] = Field()
 
     description: Optional[str] = Field()
 

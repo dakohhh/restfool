@@ -4,7 +4,7 @@ import shutil
 import questionary
 from pathlib import Path
 from datetime import datetime
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from jinja2 import Environment, FileSystemLoader
 from typing import List, Any, Optional, Union, TypedDict
 
@@ -28,8 +28,13 @@ class AttributeDict(TypedDict):
 
 class Record(BaseModel):
     name: str
-    includes_datetime_field: bool = False
+    includes_datetime_field: bool = Field(False, description="Value to determine if to include 'from datetime import datetime' on the output file that contains the generated pydantic model")
     attributes: List[Attribute]
+
+
+class RestfoolEnum(BaseModel):
+    name: str
+    enum_values: List[str]
 
 
 class RestfoolException(Exception):
@@ -54,6 +59,8 @@ def convert_yaml_to_record_objects(yaml_string: str) -> List[Record]:
 
     for record_name, _record in _records.items():
         attributes: List[Attribute] = []
+
+
         includes_datetime_field = False
 
         seen_attr_names: set[str] = set()
@@ -88,9 +95,18 @@ def convert_yaml_to_record_objects(yaml_string: str) -> List[Record]:
 
 
 
+def convert_yaml_to_restfool_enum_objects() -> None:
+    pass
+
 
 def compatibility_checker(updated_schema_records: List[Record]) -> None:
     TRACKER_OUTPUT = os.path.join(BASE_DIR, "tracker")
+
+    # Create tracker directory if not exists
+    if not os.path.exists(TRACKER_OUTPUT):
+        os.mkdir(TRACKER_OUTPUT)
+
+
     dir_list = sorted(os.listdir(TRACKER_OUTPUT))
     if not dir_list:
         print("No tracker files found.")
@@ -114,11 +130,13 @@ def compatibility_checker(updated_schema_records: List[Record]) -> None:
         new_attrs = {attr.name: attr for attr in record.attributes}
         old_attrs = {attr.name: attr for attr in old_record.attributes}
 
-        # Detect removed attributes
+        # Detect removed attributes by looping through the set of old attr and checking if each attribute in the old_attr is in the new attribute
         for name in old_attrs:
             if name not in new_attrs:
                 old_attrs_deprecated = getattr(old_attrs["name"], "deprecated", False)
 
+
+                # Only allow breaking change if the old attribute was marked as deprecated
                 if old_attrs_deprecated:
                     message = (
                         f"⚠️  Are you sure? "

@@ -1,0 +1,32 @@
+# Auto generated tracker file. Do not edit
+# Timestamp: 2025-12-11 20:47:26.811919
+records:
+  user:
+    attributes:
+    - id:
+        type: str
+    - email:
+        type: str
+    - password:
+        type: str
+        optional: true
+    - user_type:
+        type: str
+        optional: true
+  project:
+    attributes:
+    - id:
+        type: str
+    - name:
+        type: str
+    - description:
+        type: str
+        optional: true
+    - price:
+        type: float
+    - in_stock:
+        type: bool
+        default: true
+    - created_at:
+        type: datetime
+        default: now
