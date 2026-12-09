@@ -24,7 +24,7 @@ Describe your API in `restfool.yaml`:
 
 ```yaml
 enums:
-  UserType: [STAFF, NORMAL]
+  UserType: [ADMIN, MEMBER]
 
 schemas:
   GetUserSchema:
