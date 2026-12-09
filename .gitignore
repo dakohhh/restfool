@@ -8,3 +8,4 @@ tracker
 restfool.yaml
 .mypy_cache
 .pytest_cache
+dist

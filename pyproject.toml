@@ -2,8 +2,9 @@
 name = "restfool"
 version = "0.1.0"
 description = ""
-authors = ["dakohhh <wiizzydreadmill@gmail.com>"]
+authors = ["Wisdom Dakoh <wisdomdakoh@gmail.com>"]
 readme = "README.md"
+repository = "https://github.com/dakohhh/restfool"
 packages = [{ include = "restfool" }]
 include = ["restfool/templates/**/*.j2"]
 
@@ -19,10 +20,14 @@ typer = "^0.29.3"
 
 
 [tool.poetry.group.dev.dependencies]
-types-pyyaml = "^6.0.12.20250915"
 fastapi = "^0.119.0"
-mypy = "^1.18.2"
+
+[tool.poetry.group.test.dependencies]
 pytest = "^9.2.0"
+
+[tool.poetry.group.types.dependencies]
+mypy = "^1.18.2"
+types-pyyaml = "^6.0.12.20250915"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
