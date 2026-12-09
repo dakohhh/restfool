@@ -2,3 +2,9 @@
 __pycache__/
 .vscode
 .env
+restfool_output/
+app
+tracker
+restfool.yaml
+.mypy_cache
+.pytest_cache

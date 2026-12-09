@@ -4,19 +4,28 @@ version = "0.1.0"
 description = ""
 authors = ["dakohhh <wiizzydreadmill@gmail.com>"]
 readme = "README.md"
+packages = [{ include = "restfool" }]
+include = ["restfool/templates/**/*.j2"]
+
+[tool.poetry.scripts]
+restfool = "restfool.cli:main"
 
 [tool.poetry.dependencies]
 python = "^3.12"
 pydantic = "^2.11.9"
 pyyaml = "^6.0.3"
-mypy = "^1.18.2"
 jinja2 = "^3.1.6"
-fastapi = "^0.119.0"
-questionary = "^2.1.1"
+typer = "^0.29.3"
 
 
 [tool.poetry.group.dev.dependencies]
 types-pyyaml = "^6.0.12.20250915"
+fastapi = "^0.119.0"
+mypy = "^1.18.2"
+pytest = "^9.2.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.mypy]
 python_version = "3.12"
